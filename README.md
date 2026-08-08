@@ -1,8 +1,12 @@
 # Public evidence under Article 50: a baseline snapshot of twelve consumer AI products
 
-**Version 1.0, 6 August 2026. NM AI Research.**
+**Version 1, 8 August 2026. NM AI Research.**
 
-**DOI:** [10.5281/zenodo.21819102](https://doi.org/10.5281/zenodo.21819102) (concept, always resolves to the latest version) · this version: [10.5281/zenodo.21819103](https://doi.org/10.5281/zenodo.21819103)
+*AI disclosure: parts of this text were artificially generated with AI assistance and
+reviewed by the author. The model, and the conflict it creates, are named in the
+Conflict of interest section.*
+
+**DOI:** [10.5281/zenodo.21819102](https://doi.org/10.5281/zenodo.21819102) (concept, always resolves to the current version)
 
 A scored, re-runnable record of what twelve consumer AI products publicly evidenced against the transparency clauses of the EU AI Act, measured on 5 and 6 August 2026, four days after Article 50 began to apply.
 
@@ -14,14 +18,15 @@ The point of the exercise is the second run. The Article 50(2) marking duty carr
 
 | File | What it is |
 |---|---|
-| `Article50_Snapshot_v1.0_2026-08-06.pdf` | The piece |
+| `Article50_Snapshot_v1_2026-08-08.pdf` | The piece |
 | `article50_scores.csv` | Every cell: product, provider, clause, item, answer, evidence URL, artefact type, access date, note |
 | `reproduce.py` | Re-prints the tables from the CSV and validates it. Standard library only, no network, no keys |
 | `parse_signatories.py` | Parses the Commission's Code of Practice signatory table from a saved page snapshot |
 | `signatories.json` | The parsed Section 1 and Section 2 lists as at 5 August 2026 |
 | `article50_rubric_v1.md` | The rubric, frozen and signed off before any artefact was opened |
-| `article50_corrections.md` | Every correction made during the work, with the withdrawn reading left in place |
 | `article50_primary_verification.md` | Each fact taken from the primaries, anchored to its paragraph |
+| `communication_131214.pdf` | European Commission `C(2026) 5054 final`, 20 July 2026, the communication approving the draft Guidelines. Included unaltered so the clause anchors can be checked against the text as it stood on the measurement date |
+| `guidelines_131215.pdf` | Its 51-page annex, the draft Guidelines themselves. Every paragraph number cited in this deposit refers to this file |
 
 ## Reproducing the tables
 
@@ -51,17 +56,47 @@ This is not the first attempt to score named products against these clauses. Rij
 
 ## Conflict of interest
 
-This work was produced with the assistance of an AI model made by Anthropic, and Anthropic products are in the scored set. The rubric was fixed before any artefact was opened, Anthropic's product was scored last, every cell relating to it was re-checked, and every quotation from an Anthropic document is verbatim. The results run in both directions: Anthropic's product evidences none of the four marking items and holds one of only two evidenced cells on designed identity disclosure.
+The research question, method, sourcing decisions and analytical judgements are
+the author's. The assisting model is not always a neutral party to the subject
+matter, and here it plainly is not: it is made by Anthropic, whose products are
+in the scored set. Parts of this text were artificially generated and were
+reviewed by the author before publication.
 
-Independent analysis and open-science documentation only. Not legal advice.
+The rubric was fixed before any artefact was opened, that product was scored
+last, every cell relating to it was re-checked, and every quotation from its
+documentation is verbatim. The results run in both directions: it evidences none
+of the four marking items and holds one of only two evidenced cells on designed
+identity disclosure.
+
+Guarantee: every measured claim is traced to the primary document named in the
+Verification note, and reproduce.py regenerates every table from
+article50_scores.csv. Judgements of standing are identified as such rather than
+presented as measurements. A reader can check this without trusting either party.
+
+What the author cannot guarantee: text drafted by a language model can carry
+errors that are locally plausible, consistent in tone with the surrounding
+prose, and therefore survive review. Several methods have been deployed to
+mitigate this, including explicit instructions, internal red-teaming and
+cross-lab blindspot checks, but the author does not claim the review is
+exhaustive. Corrections are logged against the DOI when surfaced.
+
+No warranty is offered beyond the terms of the CC BY 4.0 licence. Independent
+analysis and open-science documentation only, not legal advice.
 
 ## Cite as
 
-NM AI Research (2026). *Public evidence under Article 50: a baseline snapshot of twelve consumer AI products against the EU AI Act transparency clauses*. Version 1.0. Zenodo. https://doi.org/10.5281/zenodo.21819102
+NM AI Research (2026). *Public evidence under Article 50: a baseline snapshot of twelve consumer AI products against the EU AI Act transparency clauses*. Version 1. Zenodo. https://doi.org/10.5281/zenodo.21819102
 
 ## Licence
 
-CC BY 4.0.
+CC BY 4.0, for the text, data and code produced by the author.
+
+`communication_131214.pdf` and `guidelines_131215.pdf` are European Commission documents,
+`C(2026) 5054 final` of 20 July 2026 and its annex. They are reproduced unaltered under the
+Commission's reuse terms (Decision 2011/833/EU) and are **not** covered by the author's
+CC BY grant. They are included so that every paragraph anchor cited here can be opened
+against the text as it stood on the measurement date, rather than against a page that may
+since have changed.
 
 ---
 

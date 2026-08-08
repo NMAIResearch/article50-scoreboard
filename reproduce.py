@@ -9,6 +9,12 @@ Prints a per-product and per-clause summary with numerator and denominator on
 every count, then validates the file. Exits non-zero if any row carries an
 answer outside the three permitted values, or has an empty evidence_url where
 the answer is yes or no.
+
+AI disclosure: parts of this script were artificially generated with AI assistance,
+from a model made by Anthropic, and reviewed by the author. Errors in code do not announce themselves
+the way errors in prose do: a wrong constant or a mis-set filter still returns a
+clean number. That is the reason the data ships with the script. Re-run it and
+check the arithmetic rather than taking either party's word for it.
 """
 import collections
 import csv
@@ -26,7 +32,8 @@ CLAUSE_OF = {"1.1": "50(1)", "1.2": "50(1)", "1.3": "50(1)", "1.4": "50(1)",
 # An earlier rule gave generation tools a denominator of 5, on the assumption that
 # a prompt-to-image tool does not "interact". Guidelines paragraph (30)(ii) says the
 # opposite: "the interaction may be a one-time exchange (e.g. single prompt followed
-# with a single reply)". That rule is withdrawn; see article50_corrections.md, C4.
+# with a single reply)". A denominator that excluded generation tools from the 50(1)
+# items was withdrawn against that paragraph before publication; the note records it.
 # Scoring generation tools on the 50(1) items is not a finding that they are in scope
 # of Article 50(1). It is a refusal to decide that question by omitting them.
 CONVERSATIONAL = {"ChatGPT", "Gemini", "Microsoft Copilot", "Claude", "Meta AI", "Vibe"}

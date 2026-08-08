@@ -5,6 +5,12 @@ Standard library only. Input is the saved page snapshot, so this re-runs offline
 and gives the same answer as on the access date.
 
 Usage:  python3 parse_signatories.py signatory_page_2026-08-05.html
+
+AI disclosure: parts of this script were artificially generated with AI assistance,
+from a model made by Anthropic, and reviewed by the author. Errors in code do not announce themselves
+the way errors in prose do: a wrong constant or a mis-set filter still returns a
+clean number. That is the reason the data ships with the script. Re-run it and
+check the arithmetic rather than taking either party's word for it.
 """
 import collections
 import html

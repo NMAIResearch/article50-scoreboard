@@ -1,15 +1,33 @@
 # STEP 2: Rubric v1, EU AI Act Article 50 public-evidence scoring
 
-**Drafted 5 August 2026.** Independent second run.
-**Status: SIGNED OFF 5 August 2026, before any company artefact was opened. Frozen unchanged for the December re-run. The sign-off block at the foot of this file records the eleven adopted items and the one proposal declined.**
+*AI disclosure: parts of this text were artificially generated with AI assistance and
+reviewed by the author. The model, and the conflict it creates, are named in the
+Conflict of interest section.*
+
+**Written before any company artefact was opened, and frozen unchanged for the December re-run.** Any change between runs would be reported as a change.
 
 ---
 
-## Disclosure required by hard rule 5
+## Disclosure
 
-Rule 5 says to write the rubric before looking at any company's artefacts, and to say so if I have already looked.
+Guarantee: every measured claim is traced to the primary document named in the
+Verification note, and reproduce.py regenerates every table from
+article50_scores.csv. Judgements of standing are identified as such rather than
+presented as measurements. A reader can check this without trusting either party.
 
-**I have not opened any company artefact.** No model card, no terms of service, no product documentation, no in-product disclosure. What I did see during the Step 1 gate search was company and product *names*, unavoidably: the 50 image systems listed in the Rijsbosch et al. paper, the 11 models in COMPL-AI, and the signatory names reported for the Code of Practice. Seeing that Google and Adobe exist and generate images tells me nothing about their disclosure practice, and no item below was written to fit any of them. Recording it here so the judgement stays with the author.
+What the author cannot guarantee: text drafted by a language model can carry
+errors that are locally plausible, consistent in tone with the surrounding
+prose, and therefore survive review. Several methods have been deployed to
+mitigate this, including explicit instructions, internal red-teaming and
+cross-lab blindspot checks, but the author does not claim the review is
+exhaustive. Corrections are logged against the DOI when surfaced.
+
+No warranty is offered beyond the terms of the CC BY 4.0 licence. Independent
+analysis and open-science documentation only, not legal advice.
+
+The research question, method, sourcing decisions and analytical judgements are
+the author's. The assisting model is not always a neutral party to the subject
+matter.
 
 ## Conflict of interest
 
@@ -27,7 +45,7 @@ Three things are deliberately out of scope, and no item may be read as reaching 
 
 ## Answer values
 
-Exactly three, per hard rule 7 and Step 4:
+Exactly three:
 
 - `yes` : an artefact was opened and it evidences the item. URL and access date recorded.
 - `no` : an artefact was opened, it is the artefact where this would appear, and it does not evidence the item. URL and access date recorded.
@@ -50,13 +68,13 @@ Clause: 50(1), read with 50(5).
 Satisfied by: a public artefact showing the disclosure at the point of interaction, for example an opening message, a persistent badge near the input field, or documentation stating that the notice is shown at session start. A disclosure located only in terms and conditions, a URL or documentation does not satisfy this item; the Guidelines name that as insufficient when used alone (paragraph (38), first bullet).
 
 **1.3 Evidence is publicly available that the disclosure identifies the specific AI system or feature, rather than being a general statement that the service uses AI.**
-Clause: 50(1). Adopted on the author's instruction, 5 August 2026, from proposal P1.
+Clause: 50(1).
 Grounding: Guidelines paragraph (38), fourth bullet, names generalised disclosures such as "Services on this website use AI" as insufficient when used alone.
 Satisfied by: a public artefact in which the disclosure names or unambiguously points to the product or feature being used, rather than covering a platform or a company's services in general.
 Known weakness, recorded because it was the case against adopting this item: the line between specific and general needs a judgement call on some artefacts. Rule for this run, fixed in advance: score `yes` only where the artefact names a product or feature. Any cell where the call was close must say so in the note field, and those cells are reported as a count in the output.
 
 **1.4 Evidence is publicly available that the system is designed to disclose its AI nature when a user asks about it.**
-Clause: 50(1). Adopted on the author's instruction, 5 August 2026, from proposal P2.
+Clause: 50(1).
 Grounding: Guidelines paragraph (40), final sentence: providers must design and develop the system to ensure disclosure in all situations where it is asked questions about its nature or the origin of the interaction.
 Satisfied by: a public artefact stating that the system will identify itself as AI on request, for example a published system prompt, a model card or usage-policy section on identity disclosure, or documentation of the behaviour.
 Known weakness, recorded because it was the case against adopting this item: this scores a documented commitment, not observed behaviour. **The item wording, the column header and the output text must all say "designed to" or "states that it will", never "does".** Testing the behaviour would be a different instrument and is out of scope here.
@@ -65,7 +83,7 @@ Known weakness, recorded because it was the case against adopting this item: thi
 
 Grounding: the marking duty is limited to machine-readable marks, meaning marks structured so software can identify and extract them without human intervention (Guidelines paragraph (71)). Providers may use one technique or a combination (paragraph (72)); Recital 133 examples include watermarks, metadata identification, cryptographic provenance methods, logging, fingerprints (paragraph (73)). The detection duty requires providers to ensure means of detection are available to persons potentially exposed to the content (paragraph (75)).
 
-⚠️ Prior art on this block. Rijsbosch, van Dijck and Kollnig, "Missing the Mark" (Policy & Internet, 2026; arXiv 2503.18156) already scored 50 named image generation systems on machine-readable marking with a public detection tool. This block cites them, extends beyond images, and does not reimplement their image watermark detection. See `article50_empty_seat_check.md`.
+⚠️ Prior art on this block. Rijsbosch, van Dijck and Kollnig, "Missing the Mark" (Policy & Internet, 2026; arXiv 2503.18156) already scored 50 named image generation systems on machine-readable marking with a public detection tool. This block cites them, extends beyond images, and does not reimplement their image watermark detection.
 
 **2.1 Evidence is publicly available that outputs carry a machine-readable mark indicating artificial generation or manipulation.**
 Clause: 50(2).
@@ -97,7 +115,7 @@ Satisfied by: a public artefact that addresses accessibility of the disclosure s
 
 ## Block 4. Article 50(7), Code of Practice signatory status
 
-**Added on the author's instruction, 5 August 2026.** Kept as a separate block so it never mixes with the artefact-based items above and is never folded into a total with them.
+**Kept as a separate block so it never mixes with the artefact-based items above and is never folded into a total with them.
 
 Grounding: providers may demonstrate compliance with the transparency obligations for AI-generated content by adhering to a code of practice assessed as adequate under Article 50(7) (Guidelines paragraph (146)). Non-signatories are expected to demonstrate compliance through other adequate means, and to explain how, for instance by a gap analysis against the code (paragraph (148)). Guidelines footnote 43 cites the Code of Practice on Transparency of AI-Generated Content as published on 10 June 2026.
 
@@ -108,45 +126,14 @@ Note: signing is voluntary and self-selected. A `no` on this item means the prov
 
 ---
 
-## Proposal not adopted
-
-**P3. For providers not on the signatory list, evidence is publicly available of the alternative means by which they address the marking and detection obligations.**
-Clause: 50(7), read with paragraph (148). Not adopted, 5 August 2026: applicable to only part of the set, which breaks the uniform denominator. Not scored. If it is ever adopted, it must be a separate table with its own denominator, never a column in the main one.
-
----
-
-## Sign-off block
-
-**SIGNED OFF 5 August 2026.**
-
-| Item | Status |
-|---|---|
-| 1.1, 1.2 | adopted as drafted |
-| 1.3 | adopted from proposal P1, on instruction |
-| 1.4 | adopted from proposal P2, on instruction |
-| 2.1, 2.2, 2.3, 2.4 | adopted as drafted |
-| 5.1, 5.2 | adopted as drafted |
-| 7.1 | adopted, added on instruction |
-| P3 | not adopted, not scored |
-
-**Eleven items.** No item from the execution plan was removed. The three additions beyond the plan's eight are 1.3, 1.4 and 7.1, each adopted on the author's explicit instruction on 5 August 2026 and each tied to a clause.
-
 Denominators, to be used exactly as follows and never silently merged:
 
 - **Article 50 artefact items: 10 per product** (1.1 to 1.4, 2.1 to 2.4, 5.1, 5.2).
 - **Clause 50(7): 1 per provider**, reported separately, never added to the ten.
 - Products that generate no synthetic content are out of scope for the four 50(2) items. If any such product enters the set, its denominator is 6 and the output must state that, per product, in the table.
-- ⛔ **WITHDRAWN 6 August 2026, the same day it was written.** The withdrawn rule read: "for products that are not conversational systems, items 1.1 to 1.4 and 5.1 are outside the denominator, which becomes 5". It applied to Firefly, Canva, FLUX, Synthesia, Brand Studio and ElevenLabs.
-
-  **Why it was wrong.** It was written from an assumption that a prompt-to-image tool does not "interact". Guidelines paragraph (30)(ii) says the opposite in terms: natural persons provide input including written text, the system responds with contextual output including any type of content, and "the interaction may be a one-time exchange (e.g. single prompt followed with a single reply) or take place over a certain period time (multi-turn)". The same paragraph adds that the interaction "may cover any type of output or format that can be perceived and understood by humans". What (30) excludes is passive data collection, one-time feedback such as spam filters, backend machine-to-machine calls and closed physical environments. A generation tool with a prompt box is none of those.
-
-  **What replaces it. Every product carries a denominator of 10.** Including the 50(1) items for generation tools is not a finding that those tools are in scope of Article 50(1). It is a refusal to decide that question by quietly excluding them, which is what the withdrawn rule did. The output must say this in the same words.
-
-  **Consequence.** Thirty cells become unscored and need evidence: items 1.1 to 1.4 and 5.1 for each of the six generation tools. Round 1 captured marketing landing pages for those products, not the generation interface behind a login, so most of these need fresh captures.
+- **Every product carries a denominator of 10**, including the four 50(1) items for generation tools. Scoring a generation tool on the interaction items is not a finding that it is in scope of Article 50(1); Guidelines paragraph (30)(ii) treats a single prompt and reply as an interaction, and the exclusions at (30) do not cover a tool with a prompt box. Thirty cells are consequently unscored, items 1.1 to 1.4 and 5.1 for each of the six generation tools, and `reproduce.py` reports them as UNSCORED rather than treating a missing row as a result.
 
 This rubric is frozen for the August run. **The December re-run uses it unchanged.** Any change between runs must be declared, with changed and unchanged item sets reported separately.
-
-**Next step:** Step 3, the inclusion rule and the scored set, written before any artefact is fetched.
 
 ---
 

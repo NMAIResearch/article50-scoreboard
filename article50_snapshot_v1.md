@@ -1,10 +1,12 @@
 # Public evidence under Article 50: a baseline snapshot of twelve consumer AI products
 
 **What twelve consumer AI products publicly evidenced against the EU AI Act's transparency clauses on 5 and 6 August 2026.**
+**Version 1, 8 August 2026.** NM AI Research. Snapshot taken 5 and 6 August 2026.
+Data `article50_scores.csv`, re-run script `reproduce.py`, primaries included.
 
-**Version 1.0, 6 August 2026.** NM AI Research. Snapshot taken 5 and 6 August 2026.
-Data `article50_scores.csv`, re-run script `reproduce.py`, corrections log `article50_corrections.md`, primaries included.
-Conflict of interest: see the section below and end-note [1].
+*AI disclosure: parts of this text were artificially generated with AI assistance and
+reviewed by the author. The model, and the conflict it creates, are named in the
+Conflict of interest section.*
 
 Article 50 of the AI Act applied from 2 August 2026. The Commission's Guidelines on implementing it are still in draft: their content was approved by `C(2026) 5054 final` on 20 July 2026, they become applicable only once adopted in all language versions, and they are non-binding in any event. The Code of Practice that sits alongside them opened for signature in June and was still gathering signatories during the week this was measured.
 
@@ -164,11 +166,17 @@ Two things follow, in opposite directions.
 
 ## Conflict of interest
 
-**The assisting model is made by Anthropic, and Anthropic products are in the scored set.**
+The research question, method, sourcing decisions and analytical judgements are the author's. The assisting model is not always a neutral party to the subject matter, and here it plainly is not: it is made by Anthropic, whose products are in the scored set. Parts of this text were artificially generated and were reviewed by the author before publication.
 
-The rubric was fixed and signed off before any artefact was opened. Claude was scored last. Every Claude cell was re-checked against its artefact, and every quotation from an Anthropic document is verbatim rather than paraphrased.
+The rubric was fixed and signed off before any artefact was opened. The Anthropic product was scored last, every cell relating to it was re-checked against its artefact, and every quotation from its documentation is verbatim rather than paraphrased.
 
-The results run in both directions. Claude evidences none of the four marking items, on Anthropic's own words: the Transparency Hub says Anthropic has "worked across industry and academia to explore and stay abreast of technological developments for watermarking" and is "preparing for compliance with applicable laws by the relevant legal deadlines". Preparing is not marking. The same distinction was applied to Stability AI, whose page says it "is implementing" content authenticity standards, and produced the same answer. In the other direction, Claude holds one of only two evidenced cells on item 1.4.
+The results run in both directions. It evidences none of the four marking items, on its maker's own words: the Transparency Hub says the company has "worked across industry and academia to explore and stay abreast of technological developments for watermarking" and is "preparing for compliance with applicable laws by the relevant legal deadlines". Preparing is not marking. The same distinction was applied to Stability AI, whose page says it "is implementing" content authenticity standards, and produced the same answer. In the other direction, it holds one of only two evidenced cells on item 1.4.
+
+Guarantee: every measured claim is traced to the primary document named in the Verification note, and `reproduce.py` regenerates every table from `article50_scores.csv`. Judgements of standing are identified as such rather than presented as measurements. A reader can check this without trusting either party.
+
+What the author cannot guarantee: text drafted by a language model can carry errors that are locally plausible, consistent in tone with the surrounding prose, and therefore survive review. Several methods have been deployed to mitigate this, including explicit instructions, internal red-teaming and cross-lab blindspot checks, but the author does not claim the review is exhaustive. Corrections are logged against the DOI when surfaced.
+
+No warranty is offered beyond the terms of the CC BY 4.0 licence. Independent analysis and open-science documentation only, not legal advice.
 
 ---
 
@@ -194,7 +202,7 @@ This is not the first attempt to score named products against these clauses.
 
 **Not verified, and asserted nowhere:** the 8 to 9 July 2026 adequacy assessment of the Code of Practice, which appears in neither primary. The Code's publication date of 10 June 2026 is verified at Guidelines footnote 43.
 
-**Corrections made during the work,** all logged in `article50_corrections.md` with the withdrawn reading left in place: a summarising tool's misreading of the signatory page; a denominator rule that would have excluded six products from half the rubric, withdrawn against Guidelines paragraph (30)(ii); Claude's four interaction items, reversed by a second capture; Synthesia's item 2.4, withdrawn against paragraph (60); and an overstated claim that two ChatGPT captures were independent when they were the same account twice.
+**Corrections made while the piece was being built,** each with the withdrawn reading left in place in its `article50_scores.csv` cell note: a summarising tool's misreading of the signatory page; a denominator rule that would have excluded six products from half the rubric, withdrawn against Guidelines paragraph (30)(ii); Claude's four interaction items, reversed by a second capture; Synthesia's item 2.4, withdrawn against paragraph (60); and an overstated claim that two ChatGPT captures were independent when they were the same account twice.
 
 ---
 
@@ -212,18 +220,20 @@ This is not the first attempt to score named products against these clauses.
 
 ---
 
+## Version history
+
+- **v1 (8 August 2026).** Baseline snapshot, measured 5 and 6 August 2026. Corrections after this date are logged here rather than applied silently.
+
 ## The re-run
 
-Shortly after 2 December 2026: the same eleven questions, this rubric unchanged, the same capture states, and a report of what moved rather than of the December position.
-
 Two things are worth writing down now so they can be checked later. The 50(2) block should move, because that is what the transitional period is for. The 5.2 column has no deadline attached to it and no transitional period, so if it is still nought out of twelve in December, that says something about which parts of Article 50 attract engineering attention and which do not.
+
+**The capture must be identical, or the movement is partly an artefact of where it was taken.** The 50(1) disclosure varies with account state, so the re-run must capture every product logged out and signed in on a new account, record both, send no message before capturing so the screen is the first-interaction screen, and state the reason wherever a state cannot be obtained.
 
 
 ---
 
 ## Appendix: the rubric in full, as frozen before scoring
-
-Eleven items. Each ties to one clause and is answered `yes`, `no` or `no artefact found`, with a URL and an access date. The rubric was written and signed off before any company artefact was opened, and is frozen unchanged for the December re-run.
 
 **Three things are out of scope by construction.** Whether any legal exception applies, including the obvious-interaction exception under 50(1) and the assistive-editing exceptions under 50(2). Whether a technical solution is effective, interoperable, robust and reliable. And the deployer duties under 50(3) and 50(4), which bind deployers rather than providers.
 
@@ -267,6 +277,3 @@ Eleven items. Each ties to one clause and is answered `yes`, `no` or `no artefac
 
 A product name containing "AI", or a control label using that name, is not counted as a disclosure. A predicate statement that the thing is AI, or is AI powered, is. This gives Meta AI's "Ask Meta AI" a `no` and Black Forest Labs' "Powered by AI" a `yes`. It is stated here so that a reader who disagrees with it can identify exactly which cells it moves.
 
----
-
-**[1]** This work was produced with the assistance of an AI model made by Anthropic, and Anthropic products are in the scored set. The rubric was fixed and signed off before any artefact was opened, Anthropic's product was scored last, every cell relating to it was re-checked against its artefact, and every quotation from an Anthropic document is verbatim. The full conflict-of-interest note is in the section above.
