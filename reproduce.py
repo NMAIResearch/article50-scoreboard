@@ -1,24 +1,34 @@
 #!/usr/bin/env python3
-"""Re-run the Article 50 public-evidence scorecard from article50_scores.csv.
+"""Validate and reproduce the complete frozen Article 50 score snapshot.
 
-Python 3 standard library only. No dependencies, no API keys, no network.
+Python standard library only. No network, keys or model execution. Validate
+structure and frozen input identities before reporting per-product, per-item
+and signatory summaries. A pass verifies these calculations and supplied bytes,
+not source support for the scores, current law or every table in the paper.
 
-    python3 reproduce.py [path/to/article50_scores.csv]
-
-Prints a per-product and per-clause summary with numerator and denominator on
-every count, then validates the file. Exits non-zero if any row carries an
-answer outside the three permitted values, or has an empty evidence_url where
-the answer is yes or no.
-
-AI disclosure: parts of this script were artificially generated with AI assistance,
-from a model made by Anthropic, and reviewed by the author. Errors in code do not announce themselves
-the way errors in prose do: a wrong constant or a mis-set filter still returns a
-clean number. That is the reason the data ships with the script. Re-run it and
-check the arithmetic rather than taking either party's word for it.
+Original implementation: Anthropic-assisted. Repair: OpenAI GPT-6-assisted.
+Products from both providers are in the scored set; direct conflicts apply.
 """
 import collections
 import csv
+import datetime
+import hashlib
+import io
 import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from parse_signatories import parse_verified, report as report_signatories
+
+HERE = Path(__file__).resolve().parent
+CSV_SHA256 = "faba02a2981950476880d76a0e78a8a9a6aa04bf209aded10b88ef3fffec2dfd"
+FIELDS = ["product", "provider", "clause", "item_id", "answer", "evidence_url",
+          "artefact_type", "accessed_date", "note"]
+PROVIDERS = {"ChatGPT": "OpenAI", "Gemini": "Google", "Microsoft Copilot": "Microsoft",
+             "Claude": "Anthropic", "Meta AI": "Meta", "Vibe": "Mistral AI",
+             "FLUX": "Black Forest Labs", "Synthesia": "Synthesia", "Firefly": "Adobe",
+             "Canva": "Canva", "Brand Studio": "Stability AI", "ElevenLabs": "ElevenLabs",
+             "Cohere surface": "Cohere", "Aleph Alpha surface": "Aleph Alpha"}
 
 PERMITTED = ("yes", "no", "no_artefact_found")
 ARTEFACT_TYPES = ("model_card", "terms_of_service", "public_docs", "in_product", "filing")
@@ -28,14 +38,8 @@ CLAUSE_OF = {"1.1": "50(1)", "1.2": "50(1)", "1.3": "50(1)", "1.4": "50(1)",
              "2.1": "50(2)", "2.2": "50(2)", "2.3": "50(2)", "2.4": "50(2)",
              "5.1": "50(5)", "5.2": "50(5)", "7.1": "50(7)"}
 
-# Every product in the set carries a denominator of 10.
-# An earlier rule gave generation tools a denominator of 5, on the assumption that
-# a prompt-to-image tool does not "interact". Guidelines paragraph (30)(ii) says the
-# opposite: "the interaction may be a one-time exchange (e.g. single prompt followed
-# with a single reply)". A denominator that excluded generation tools from the 50(1)
-# items was withdrawn against that paragraph before publication; the note records it.
-# Scoring generation tools on the 50(1) items is not a finding that they are in scope
-# of Article 50(1). It is a refusal to decide that question by omitting them.
+# The frozen snapshot scores ten artefact items per product. This denominator
+# does not decide the legal scope of Article 50 for any individual product.
 CONVERSATIONAL = {"ChatGPT", "Gemini", "Microsoft Copilot", "Claude", "Meta AI", "Vibe"}
 
 # Screened out of the set on the consumer-reachable condition. Carried in the
@@ -46,25 +50,67 @@ SYM = {"yes": "Y", "no": ".", "no_artefact_found": "-"}
 
 
 def load(path):
-    with open(path, newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+    """Read once so the digest describes the exact bytes parsed."""
+    raw = Path(path).read_bytes()
+    with io.StringIO(raw.decode("utf-8"), newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        if reader.fieldnames != FIELDS:
+            raise ValueError("CSV header does not match the frozen schema")
+        rows = list(reader)
+    return rows, hashlib.sha256(raw).hexdigest()
 
 
 def validate(rows):
-    """Return a list of error strings. Empty list means the file passed."""
-    errors = []
-    for i, r in enumerate(rows, start=2):  # header is line 1
-        where = f"line {i} ({r.get('product','?')} {r.get('item_id','?')})"
-        if r["answer"] not in PERMITTED:
-            errors.append(f"{where}: answer {r['answer']!r} not in {PERMITTED}")
-        if r["answer"] in ("yes", "no") and not r["evidence_url"].strip():
-            errors.append(f"{where}: answer is {r['answer']!r} with an empty evidence_url")
-        if r["artefact_type"] and r["artefact_type"] not in ARTEFACT_TYPES:
-            errors.append(f"{where}: artefact_type {r['artefact_type']!r} not recognised")
-        if r["item_id"] in CLAUSE_OF and r["clause"] != CLAUSE_OF[r["item_id"]]:
-            errors.append(f"{where}: item {r['item_id']} recorded under clause {r['clause']}")
-        if not r["accessed_date"].strip():
-            errors.append(f"{where}: no access date")
+    """Check complete frozen product/item coverage without accepting scores as true."""
+    if not rows:
+        return ["empty score snapshot"]
+    errors, seen = [], set()
+    expected = {(p, item) for p in PROVIDERS
+                for item in (["7.1"] if p in OUT_OF_SET else list(CLAUSE_OF))}
+    for number, row in enumerate(rows, start=2):
+        where = f"line {number}"
+        if set(row) != set(FIELDS) or any(not isinstance(row.get(k), str) for k in FIELDS):
+            errors.append(f"{where}: row does not match the CSV field schema")
+            continue
+        product, item = row["product"], row["item_id"]
+        key = (product, item)
+        if key in seen:
+            errors.append(f"{where}: duplicate product/item key")
+        seen.add(key)
+        if product not in PROVIDERS:
+            errors.append(f"{where}: unknown product")
+        elif row["provider"] != PROVIDERS[product]:
+            errors.append(f"{where}: provider does not match the frozen product")
+        if item not in CLAUSE_OF:
+            errors.append(f"{where}: unknown item")
+        elif row["clause"] != CLAUSE_OF[item]:
+            errors.append(f"{where}: item/clause mismatch")
+        if row["answer"] not in PERMITTED:
+            errors.append(f"{where}: answer is not permitted")
+        if row["artefact_type"] and row["artefact_type"] not in ARTEFACT_TYPES:
+            errors.append(f"{where}: artefact type is not recognised")
+        url = row["evidence_url"]
+        if row["answer"] in ("yes", "no") and not url:
+            errors.append(f"{where}: answered cell has no evidence URL")
+        if url:
+            try:
+                parsed = urlsplit(url)
+                valid = parsed.scheme in ("https", "http") and bool(parsed.netloc)
+            except ValueError:
+                valid = False
+            if not valid or any(ch.isspace() for ch in url):
+                errors.append(f"{where}: evidence URL is not an HTTP(S) locator")
+        date = row["accessed_date"]
+        try:
+            valid_date = datetime.date.fromisoformat(date).isoformat() == date
+        except ValueError:
+            valid_date = False
+        if not valid_date:
+            errors.append(f"{where}: access date is not a valid ISO date")
+    if expected - seen:
+        errors.append(f"missing {len(expected - seen)} required product/item keys")
+    if seen - expected:
+        errors.append(f"unexpected {len(seen - expected)} product/item keys")
     return errors
 
 
@@ -73,8 +119,23 @@ def denominator_items(product):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else "article50_scores.csv"
-    rows = load(path)
+    if len(sys.argv) > 2:
+        print("Usage: python3 reproduce.py [article50_scores.csv]", file=sys.stderr)
+        return 2
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "article50_scores.csv"
+    try:
+        rows, digest = load(path)
+        errors = validate(rows)
+        if errors:
+            raise ValueError("; ".join(errors))
+        if digest != CSV_SHA256:
+            raise ValueError("frozen score CSV identity mismatch")
+        s1, s2, stated, output = parse_verified(HERE / "signatory_page_2026-08-05.html")
+        if (HERE / "signatories.json").read_bytes() != output:
+            raise ValueError("stored signatory lists differ from verified parsed output")
+    except (OSError, UnicodeError, ValueError, csv.Error) as error:
+        print(f"Snapshot verification refused: {type(error).__name__}: {error}", file=sys.stderr)
+        return 1
     scored = {}
     for r in rows:
         scored.setdefault(r["product"], {})[r["item_id"]] = r["answer"]
@@ -122,15 +183,10 @@ def main():
     print(f"  7.1 [50(7)]  yes {sig.get('yes',0)}/{total}   no {sig.get('no',0)}/{total}"
           f"   (denominator includes the {len(OUT_OF_SET)} products screened out of the set)")
 
-    errors = validate(rows)
     print()
-    if errors:
-        print(f"VALIDATION FAILED, {len(errors)} problem(s):")
-        for e in errors:
-            print("  " + e)
-        return 1
-    print(f"Validation passed. {len(rows)} rows, all answers permitted, "
-          "every yes and no carries an evidence URL and an access date.")
+    report_signatories(s1, s2, stated)
+    print(f"Frozen snapshot checks passed. {len(rows)} rows; complete unique coverage and input identities verified.")
+    print("Source support, legal interpretation and whole-paper acceptance are not certified.")
     return 0
 
 

@@ -1,103 +1,43 @@
-# Public evidence under Article 50: a baseline snapshot of twelve consumer AI products
+# Public evidence under Article 50
 
-**Version 1, 8 August 2026. NM AI Research.**
+This work was produced through an AI-assisted workflow directed by the author. The systems used and their conflicts are identified in the AI assistance, conflicts and limitations section.
 
-*AI disclosure: parts of this text were artificially generated with AI assistance and
-reviewed by the author. The model, and the conflict it creates, are named in the
-Conflict of interest section.*
+Purpose: distribute the version 1.1 historical correction and its reproducibility material. The revised paper is `article50_snapshot_v1_1.md` and `Article50_Snapshot_v1_1.pdf`. The work's concept DOI is https://doi.org/10.5281/zenodo.21819102.
 
-**DOI:** [10.5281/zenodo.21819102](https://doi.org/10.5281/zenodo.21819102) (concept, always resolves to the current version)
+AI assistance: original work with Anthropic; retrospective correction with OpenAI GPT-6; separate bounded audit advice from Gemini. All three providers have products in the scored set. The author retains analytical responsibility. Review is not exhaustive.
 
-A scored, re-runnable record of what twelve consumer AI products publicly evidenced against the transparency clauses of the EU AI Act, measured on 5 and 6 August 2026, four days after Article 50 began to apply.
+The CSV preserves 134 historical records for 12 scored products and the separately recorded provider membership rows. It is not a current survey or an accepted rescore. Copilot detection attribution and the FLUX, Gemini and Synthesia coverage cells remain unresolved. The product-name interpretation, visual prominence and capture provenance also retain explicit limits. Read `CORRECTION_NOTE.md` before using totals.
 
-**This is not a compliance assessment.** Every question is of one form: is evidence of X publicly available, yes or no. Every cell carries a URL to an artefact that was opened and an access date. `no artefact found` is a statement about a bounded search, never about a provider.
+## Reproduction
 
-The point of the exercise is the second run. The Article 50(2) marking duty carries a transitional period for systems already on the market, expiring 2 December 2026. The same eleven questions will be asked again shortly after that date, with this rubric unchanged, and the movement between the two runs is the intended result. This is the baseline it will be measured from.
+Python 3, standard library only. No keys, network or models are required. Run in your terminal from this directory:
 
-## What is in this deposit
-
-| File | What it is |
-|---|---|
-| `Article50_Snapshot_v1_2026-08-08.pdf` | The piece |
-| `article50_scores.csv` | Every cell: product, provider, clause, item, answer, evidence URL, artefact type, access date, note |
-| `reproduce.py` | Re-prints the tables from the CSV and validates it. Standard library only, no network, no keys |
-| `parse_signatories.py` | Parses the Commission's Code of Practice signatory table from a saved page snapshot |
-| `signatories.json` | The parsed Section 1 and Section 2 lists as at 5 August 2026 |
-| `article50_rubric_v1.md` | The rubric, frozen and signed off before any artefact was opened |
-| `article50_primary_verification.md` | Each fact taken from the primaries, anchored to its paragraph |
-| `communication_131214.pdf` | European Commission `C(2026) 5054 final`, 20 July 2026, the communication approving the draft Guidelines. Included unaltered so the clause anchors can be checked against the text as it stood on the measurement date |
-| `guidelines_131215.pdf` | Its 51-page annex, the draft Guidelines themselves. Every paragraph number cited in this deposit refers to this file |
-
-## Reproducing the tables
-
-```
-python3 reproduce.py article50_scores.csv
+```sh
+python3 -B reproduce.py
 ```
 
-Prints the per-product and per-item tables with numerator and denominator on every count, then validates the file. Exits non-zero if any row carries an answer outside `yes`, `no`, `no_artefact_found`, or a `yes` or `no` without an evidence URL or access date.
+The command validates the exact frozen input identities and complete historical row set, reconstructs score summaries and checks the saved signatory parse. It rejects changed or incomplete data. It does not regenerate every paper table, validate source interpretations, authenticate capture times or run a future survey. The signatory parser is read-only by default; an explicit new output path must not already exist.
 
-```
-python3 parse_signatories.py signatory_page_2026-08-05.html
-```
+`row_support.json` records source locators, historical values and unresolved interpretations. `EVIDENCE_EXTRACTS.md` supplies selected sanitised passages. Sources marked `not_in_bundle` are excluded private captures, not missing promised downloads. The original public bundle also omitted these captures. Consequently the public material cannot independently reproduce every account-state judgement.
 
-Reproduces the signatory counts offline. Note it reports a discrepancy in the source: the Commission's page states 82 Section 1 signatories and its table contains 83 entries. Section 2 states and contains 152.
+`article50_rubric_v1.md` retains the scoring rules with disclosed corrections to stale state/disclosure wording. `article50_primary_verification.md` identifies the included legal primaries and their limits. Provider documentation is evidence of a public declaration, not proof of technical performance or legal compliance.
 
-## Method in one paragraph
+`REPEAT_PROTOCOL.md` defines a later matched comparison and a separately reported extension. It does not authorise collection, account creation, model use or publication. Current documentation developments do not backfill the historical scores.
 
-The rubric was written and signed off before any company artefact was opened. A prior-art search ran first and is reported whether or not it was convenient. Products were selected by a stated inclusion rule written before the set was chosen. Evidence was collected from provider documentation and from manual browser captures of product interfaces, saved as artefacts. Where an artefact could not be opened, that is recorded as such rather than treated as an answer. Where a call rested on judgement rather than a quotation, the note says so and quotes what it relied on.
+## Licence and verification
 
-## Limits worth knowing before citing this
+NM AI Research material is CC BY 4.0. Third-party official documents and quoted evidence retain their own rights and attribution; this licence does not relicense them. Historical totals derive from the CSV, and membership counts from the saved Commission page. No scientific performance baseline was run. This is independent analysis and open-science documentation, not legal advice.
 
-Twelve products, one observer, one country, one browser, two days, four days into a regime whose interpretive guidance is still in draft. The Commission's Guidelines were approved in content on 20 July 2026 and become applicable only once adopted in all languages, and are non-binding in any event. Several cells could move on a different day. The disclosure under Article 50(1) was found to vary with account state, which is reported as a finding in its own right.
+## Verification note
 
-## Prior art
+The paper and `article50_primary_verification.md` identify the legal and documentary sources. Historical values and unresolved support remain distinct. A protocol specifies future observations; it supplies no new product result. No model, detector or account experiment was performed for this correction.
 
-This is not the first attempt to score named products against these clauses. Rijsbosch, van Dijck and Kollnig, "Missing the Mark", *Policy & Internet* (2026), preprint arXiv:2503.18156, scored fifty named image generation systems on machine-readable marking with a public detection tool, using 2025 data. A Dutch field test published on aiactblog.nl tested ten customer service chatbots on 13 July 2026 with a repeat promised. Both are credited in the piece.
+## AI assistance, conflicts and limitations
 
-## Conflict of interest
+The research question, method, sourcing decisions and analytical judgements are the author's. Historical work used Anthropic assistance; this correction uses OpenAI GPT-6. Google Gemini provided separate bounded audit advice. These systems are not always neutral parties to the subject matter: their providers have products in the scored set. Advice is not author acceptance or legal clearance.
 
-The research question, method, sourcing decisions and analytical judgements are
-the author's. The assisting model is not always a neutral party to the subject
-matter, and here it plainly is not: it is made by Anthropic, whose products are
-in the scored set. Parts of this text were artificially generated and were
-reviewed by the author before publication.
+Guarantee: limited to the reproducible summaries and evidence boundaries in the Verification note. reproduce.py checks the frozen inputs and reconstructs score summaries, not every table or source judgement. A reader can check this without trusting either party.
 
-The rubric was fixed before any artefact was opened, that product was scored
-last, every cell relating to it was re-checked, and every quotation from its
-documentation is verbatim. The results run in both directions: it evidences none
-of the four marking items and holds one of only two evidenced cells on designed
-identity disclosure.
+What the author cannot guarantee: text drafted by a language model can carry errors that are locally plausible, consistent in tone with the surrounding prose, and therefore survive review. The author does not claim the review is exhaustive. Corrections are logged against the DOI when surfaced.
 
-Guarantee: every measured claim is traced to the primary document named in the
-Verification note, and reproduce.py regenerates every table from
-article50_scores.csv. Judgements of standing are identified as such rather than
-presented as measurements. A reader can check this without trusting either party.
-
-What the author cannot guarantee: text drafted by a language model can carry
-errors that are locally plausible, consistent in tone with the surrounding
-prose, and therefore survive review. Several methods have been deployed to
-mitigate this, including explicit instructions, internal red-teaming and
-cross-lab blindspot checks, but the author does not claim the review is
-exhaustive. Corrections are logged against the DOI when surfaced.
-
-No warranty is offered beyond the terms of the CC BY 4.0 licence. Independent
-analysis and open-science documentation only, not legal advice.
-
-## Cite as
-
-NM AI Research (2026). *Public evidence under Article 50: a baseline snapshot of twelve consumer AI products against the EU AI Act transparency clauses*. Version 1. Zenodo. https://doi.org/10.5281/zenodo.21819102
-
-## Licence
-
-CC BY 4.0, for the text, data and code produced by the author.
-
-`communication_131214.pdf` and `guidelines_131215.pdf` are European Commission documents,
-`C(2026) 5054 final` of 20 July 2026 and its annex. They are reproduced unaltered under the
-Commission's reuse terms (Decision 2011/833/EU) and are **not** covered by the author's
-CC BY grant. They are included so that every paragraph anchor cited here can be opened
-against the text as it stood on the measurement date, rather than against a page that may
-since have changed.
-
----
-
-**Verification:** every date, deadline and clause statement in this deposit was traced to one of the two primary documents included with it, the Commission Communication `C(2026) 5054 final` of 20 July 2026 and its annexed draft Guidelines, with paragraph anchors listed in `article50_primary_verification.md`. Signatory counts and lists were parsed by script from a saved snapshot of the Commission's own page rather than taken from any secondary report, after an early secondary reading proved wrong. The publication date of the Code of Practice, 10 June 2026, is verified at Guidelines footnote 43. The reported adequacy assessment of 8 to 9 July 2026 appears in neither primary and is asserted nowhere. All product-level cells come from provider artefacts opened on the stated access date, never from secondary coverage or from memory.
+No warranty is offered beyond the terms of the CC BY 4.0 licence. Independent analysis and open-science documentation only, not legal advice.
