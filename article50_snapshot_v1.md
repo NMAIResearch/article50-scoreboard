@@ -1,7 +1,7 @@
 # Public evidence under Article 50: a baseline snapshot of twelve consumer AI products
 
 **What twelve consumer AI products publicly evidenced against the EU AI Act's transparency clauses on 5 and 6 August 2026.**
-**Version 1, 8 August 2026.** NM AI Research. Snapshot taken 5 and 6 August 2026.
+**Version 1, 8 August 2026.** NMAI Research. Snapshot taken 5 and 6 August 2026.
 Data `article50_scores.csv`, re-run script `reproduce.py`, primaries included.
 
 *AI disclosure: parts of this text were artificially generated with AI assistance and
