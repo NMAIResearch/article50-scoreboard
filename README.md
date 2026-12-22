@@ -26,7 +26,7 @@ The command validates the exact frozen input identities and complete historical 
 
 ## Licence and verification
 
-NM AI Research material is CC BY 4.0. Third-party official documents and quoted evidence retain their own rights and attribution; this licence does not relicense them. Historical totals derive from the CSV, and membership counts from the saved Commission page. No scientific performance baseline was run. This is independent analysis and open-science documentation, not legal advice.
+NMAI Research material is CC BY 4.0. Third-party official documents and quoted evidence retain their own rights and attribution; this licence does not relicense them. Historical totals derive from the CSV, and membership counts from the saved Commission page. No scientific performance baseline was run. This is independent analysis and open-science documentation, not legal advice.
 
 ## Verification note
 
