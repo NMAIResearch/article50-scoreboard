@@ -4,7 +4,7 @@ What twelve consumer AI products (ChatGPT, Gemini, Microsoft Copilot, Claude, Me
 
 It counts public evidence. It is not a compliance test, a ranking or legal advice. Four cells are still in doubt: see `CORRECTION_NOTE.md`.
 
-One result: for 8 of the 12 products, the August record holds a public statement that the output carries a machine-readable mark (question 2.1). Whether the marks work was not tested.
+One result: for 8 of the 12 products, the August record holds a public statement that at least some of the output carries a machine-readable mark (question 2.1). Whether the marks work was not tested.
 
 - See the results: [live explorer](https://nmairesearch.github.io/article50-explorer/). Click a cell for the question, the source and the note.
 - The full table and the meaning of codes 1.1 to 7.1 are in `article50_snapshot_v1_1.md`, section "The snapshot".
