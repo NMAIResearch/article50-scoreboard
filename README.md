@@ -11,13 +11,13 @@ One result: for 8 of the 12 products, the August record holds a public statement
 
 **Status, 23 December 2026.** The collection for the December repeat is finished. It was planned for 3 to 9 December and took place from 19 to 23 December 2026 (UTC). The results are still being worked out. Everything here is still the August record, and `REPEAT_PROTOCOL.md` stays as it was written before the repeat.
 
-This work was produced through an AI-assisted workflow directed by the author. The systems used and their conflicts are identified in the AI assistance, conflicts and limitations section.
+This work was produced through an AI-assisted workflow. The author directed the work and approved this version for release. The systems used and their conflicts are identified in the AI assistance, conflicts and limitations section.
 
 Purpose: distribute the version 1.1 historical correction and its reproducibility material. The revised paper is `article50_snapshot_v1_1.md` and `Article50_Snapshot_v1_1.pdf`. The work's concept DOI is https://doi.org/10.5281/zenodo.21819102.
 
 `Article50_Snapshot_v1_2026-08-08.pdf` and `article50_snapshot_v1.md` are the first version, kept for the record and replaced by version 1.1. Please do not cite them. `CORRECTION_NOTE.md` lists what was withdrawn or qualified.
 
-AI assistance: original work with Anthropic; retrospective correction with OpenAI GPT-6; separate bounded audit advice from Gemini. All three providers have products in the scored set. The author retains analytical responsibility. Review is not exhaustive.
+AI assistance: original work with Anthropic; retrospective correction with OpenAI GPT-6; separate bounded audit advice from Gemini. All three providers have products in the scored set. Review is not exhaustive.
 
 The CSV preserves 134 historical records for 12 scored products and the separately recorded provider membership rows. It is not a current survey or an accepted rescore. Copilot detection attribution and the FLUX, Gemini and Synthesia coverage cells remain unresolved. The product-name interpretation, visual prominence and capture provenance also retain explicit limits. Read `CORRECTION_NOTE.md` before using totals.
 
@@ -49,7 +49,7 @@ The paper and `article50_primary_verification.md` identify the legal and documen
 
 ## AI assistance, conflicts and limitations
 
-The research question, method, sourcing decisions and analytical judgements are the author's. Historical work used Anthropic assistance; this correction uses OpenAI GPT-6. Google Gemini provided separate bounded audit advice. These systems are not always neutral parties to the subject matter: their providers have products in the scored set. Advice is not author acceptance or legal clearance.
+Historical work used Anthropic assistance; this correction uses OpenAI GPT-6. Google Gemini provided separate bounded audit advice. These systems are not always neutral parties to the subject matter: their providers have products in the scored set. Advice is not author acceptance or legal clearance.
 
 Guarantee: limited to the reproducible summaries and evidence boundaries in the Verification note. reproduce.py checks the frozen inputs and reconstructs score summaries, not every table or source judgement. A reader can check this without trusting either party.
 
