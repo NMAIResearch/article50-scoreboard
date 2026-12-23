@@ -35,4 +35,4 @@ The codes come from the list of findings of the September 2026 source check. Tha
 | `bounded_negative_candidate` | 2 | A general page was found, but it did not answer the question. The search was limited. |
 | `membership_trace_candidate` | 14 | The answer comes from the Commission's list of signatories. It is about the provider, not the product. |
 
-"Candidate" means that the check proposed this reading. It did not accept any score anew.
+"Candidate" means that the check proposed this reading. It did not confirm any score.
